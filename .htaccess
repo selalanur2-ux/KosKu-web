@@ -1,0 +1,14 @@
+DirectoryIndex index.html index.php
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# Lindungi file konfigurasi, skema SQL, dan skrip internal dari akses HTTP langsung
+<FilesMatch "^(config(\..*)?\.php|.*\.sql|.*\.md|.*\.ps1|.*\.bat|\.gitignore|\.nojekyll)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

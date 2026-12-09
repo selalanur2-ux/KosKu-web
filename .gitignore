@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+config.local.php
+config.local.*
+*.log
+.env
+.env.*
+node_modules/
+vendor/

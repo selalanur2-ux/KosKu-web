@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6fafb">
+  <meta name="description" content="Buat akun KosKu dan mulai temukan kos yang sesuai kebutuhanmu.">
+  <title>Daftar — KosKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="auth.css?v=12">
+  <script src="utils.js?v=12" defer></script>
+  <script src="i18n.js?v=12" defer></script>
+  <script src="auth.js?v=12" defer></script>
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="brand" href="index.html" aria-label="KosKu Beranda" data-i18n-aria-label="nav.home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="13" fill="currentColor"/><path d="M10.5 18.2 20 10l9.5 8.2v11.3a1.5 1.5 0 0 1-1.5 1.5h-16a1.5 1.5 0 0 1-1.5-1.5V18.2Z" fill="white"/><path d="M17 31V21h6v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.8 20 8.5l12 10.3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-name">kos<span>ku</span></span>
+    </a>
+    <div class="auth-header-actions">
+      <label class="visually-hidden" for="language-select" data-i18n="settings.language">Bahasa</label>
+      <select class="preference-select" id="language-select" aria-label="Bahasa" data-i18n-aria-label="settings.language"><option value="id">ID</option><option value="en">EN</option></select>
+      <button class="theme-toggle" id="theme-toggle" type="button" data-i18n-aria-label="settings.toggleTheme"><span aria-hidden="true">☾</span><span class="theme-toggle-label" data-i18n="settings.darkMode">Mode gelap</span></button>
+      <a class="auth-back-link" href="index.html">← <span data-i18n="nav.backHome">Kembali ke beranda</span></a>
+    </div>
+  </header>
+  <main class="auth-layout register-layout">
+    <section class="auth-visual" aria-label="Tentang KosKu" data-i18n-aria-label="auth.about">
+      <div class="auth-visual-content">
+        <span class="auth-eyebrow"><span></span><span data-i18n="auth.registerEyebrow">TEMAN CARI KOS MAHASISWA</span></span>
+        <h1 data-i18n="auth.registerTitle">Lebih dekat<br>dengan kos impian.</h1>
+        <p data-i18n="auth.registerDescription">Buat akun KosKu dan kumpulkan pilihan kos terbaikmu dalam satu tempat.</p>
+        <div class="auth-house-art" aria-hidden="true">
+          <div class="auth-art-sun"></div><div class="auth-art-window"></div>
+          <div class="auth-art-house"><i></i><i></i><b></b></div>
+          <div class="auth-art-plant"><i></i><i></i><b></b></div>
+          <span class="auth-art-pin">⌖</span>
+        </div>
+        <span class="auth-visual-caption" data-i18n="auth.caption">Cari kos yang sesuai, tanpa harus keliling.</span>
+      </div>
+    </section>
+    <section class="auth-form-side">
+      <div class="auth-form-card">
+        <div class="auth-mobile-brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="13" fill="currentColor"/><path d="M10.5 18.2 20 10l9.5 8.2v11.3a1.5 1.5 0 0 1-1.5 1.5h-16a1.5 1.5 0 0 1-1.5-1.5V18.2Z" fill="white"/><path d="M17 31V21h6v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.8 20 8.5l12 10.3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-name">kos<span>ku</span></span>
+        </div>
+        <div class="auth-heading">
+          <span class="section-kicker" data-i18n="auth.registerKicker">GABUNG BERSAMA KOSKU</span>
+          <h2 data-i18n="auth.registerHeading">Buat akun baru</h2>
+          <p data-i18n="auth.registerIntro">Pilih akun pencari kos atau pemilik, lalu mulai gunakan KosKu.</p>
+        </div>
+        <form class="auth-form" id="register-form">
+          <label for="register-name" data-i18n="auth.fullName">Nama lengkap</label>
+          <input id="register-name" name="name" type="text" placeholder="Nama kamu" data-i18n-placeholder="auth.namePlaceholder" autocomplete="name" required minlength="2" maxlength="80">
+          <label for="register-email" data-i18n="auth.email">Email</label>
+          <input id="register-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+          <label for="register-role" data-i18n="auth.registerAs">Daftar sebagai</label>
+          <select id="register-role" name="role" required>
+            <option value="pencari" data-i18n="auth.renter">Pencari kos</option>
+            <option value="pemilik" data-i18n="auth.owner">Pemilik kos</option>
+          </select>
+          <label for="register-password" data-i18n="auth.password">Kata sandi</label>
+          <div class="password-field">
+            <input id="register-password" name="password" type="password" placeholder="Minimal 8 karakter" data-i18n-placeholder="auth.passwordMin" autocomplete="new-password" required minlength="8">
+            <button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Tampilkan kata sandi" data-i18n="auth.show" data-i18n-aria-label="auth.showPassword">Lihat</button>
+          </div>
+          <label for="confirm-password" data-i18n="auth.confirmPassword">Konfirmasi kata sandi</label>
+          <div class="password-field">
+            <input id="confirm-password" name="confirmPassword" type="password" placeholder="Ulangi kata sandi" data-i18n-placeholder="auth.confirmPasswordPlaceholder" autocomplete="new-password" required minlength="8">
+            <button class="password-toggle" type="button" data-password-toggle="confirm-password" aria-label="Tampilkan kata sandi" data-i18n="auth.show" data-i18n-aria-label="auth.showPassword">Lihat</button>
+          </div>
+          <button class="button button-primary auth-submit" type="submit" data-i18n="auth.createAccount">Buat akun</button>
+          <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch"><span data-i18n="auth.hasAccount">Sudah punya akun?</span> <a href="login.html" data-i18n="nav.login">Masuk</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="auth-footer" data-i18n="footer.auth">© 2026 KosKu · Temukan tempat yang tepat untukmu.</footer>
+</body>
+</html>
