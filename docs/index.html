@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6fafb">
+  <meta name="description" content="Temukan kos nyaman dekat kampus dengan KosKu. Bandingkan harga, lokasi, dan fasilitas tanpa harus keliling.">
+  <title>KosKu — Cari Kos yang Sesuai, Tanpa Harus Keliling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="utils.js?v=12" defer></script>
+  <script src="i18n.js?v=12" defer></script>
+  <script src="app.js?v=12" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="KosKu Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="13" fill="currentColor"/><path d="M10.5 18.2 20 10l9.5 8.2v11.3a1.5 1.5 0 0 1-1.5 1.5h-16a1.5 1.5 0 0 1-1.5-1.5V18.2Z" fill="white"/><path d="M17 31V21h6v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.8 20 8.5l12 10.3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">kos<span>ku</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="nav.label">
+        <a class="nav-link active" href="#beranda" data-i18n="nav.search">Cari Kos</a>
+        <a class="nav-link" href="#hasil-kos" data-i18n="nav.explore">Jelajahi</a>
+        <button class="nav-link account-nav" id="account-nav" type="button" hidden></button>
+        <a class="nav-link" id="admin-nav" href="admin.php" hidden data-i18n="admin.title">Dashboard admin</a>
+        <button class="nav-link" id="owner-listings-nav" type="button" hidden data-i18n="owner.dashboardListings">Listing saya</button>
+        <button class="nav-link" id="logout-nav" type="button" hidden data-i18n="nav.logout">Keluar</button>
+        <button class="nav-link favorite-nav" id="favorite-nav" type="button" data-i18n-aria-label="nav.favorites">
+          <span data-i18n="nav.favorites">Favorit</span> <span id="favorite-count" class="favorite-count">0</span>
+        </button>
+        <div class="preference-controls">
+          <label class="visually-hidden" for="language-select" data-i18n="settings.language">Bahasa</label>
+          <select class="preference-select" id="language-select" aria-label="Bahasa" data-i18n-aria-label="settings.language">
+            <option value="id">ID</option><option value="en">EN</option>
+          </select>
+          <button class="theme-toggle" id="theme-toggle" type="button" data-i18n-aria-label="settings.toggleTheme">
+            <span aria-hidden="true">☾</span><span class="theme-toggle-label" data-i18n="settings.darkMode">Mode gelap</span>
+          </button>
+        </div>
+      </nav>
+      <button class="button button-outline add-property-button" id="open-add-modal" type="button" data-i18n-aria-label="owner.post" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        <span data-i18n="owner.post">Pasang Kos</span>
+      </button>
+      <a class="button button-outline login-header-button" id="login-nav" href="login.html" data-i18n="nav.login">Masuk</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">TEMAN CARI KOS MAHASISWA</span></div>
+          <h1><span data-i18n="hero.titleFirst">Cari kos yang pas,</span><br><span data-i18n="hero.titleSecond">tanpa harus keliling.</span></h1>
+          <p data-i18n="hero.description">Temukan tempat tinggal nyaman dekat kampus. Bandingkan harga, fasilitas, dan lokasi dalam satu tempat.</p>
+          <div class="hero-social-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>R</span><span>A</span><span>D</span><span class="avatar-plus">+</span>
+            </div>
+            <span><strong>2.400+</strong> <span data-i18n="hero.socialProof">mahasiswa menemukan kosnya</span></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-shape"></div>
+          <div class="art-window"><span></span></div>
+          <div class="art-building building-back"></div>
+          <div class="art-building building-front">
+            <div class="roof"></div>
+            <div class="building-window window-one"></div>
+            <div class="building-window window-two"></div>
+            <div class="building-door"></div>
+          </div>
+          <div class="art-plant plant-one"><i></i><i></i><i></i><b></b></div>
+          <div class="art-plant plant-two"><i></i><i></i><i></i><b></b></div>
+          <div class="art-pin"><span>⌖</span></div>
+          <div class="art-note"><span class="note-icon">⌂</span><span><b data-i18n="hero.comfort">Tempat nyaman</b><small data-i18n="hero.feelsLikeHome">terasa seperti rumah</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section" aria-label="Cari kos" data-i18n-aria-label="nav.search">
+      <form class="search-panel" id="search-form">
+        <label class="search-field location-field">
+          <span class="field-icon location-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+          </span>
+          <span class="field-content"><span class="field-label" data-i18n="search.location">Mau tinggal di mana?</span><input id="location-input" type="search" placeholder="Nama kampus atau daerah" data-i18n-placeholder="search.locationPlaceholder" autocomplete="off"></span>
+        </label>
+        <span class="search-divider"></span>
+        <label class="search-field budget-field">
+          <span class="field-icon price-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h3"/></svg>
+          </span>
+          <span class="field-content"><span class="field-label" data-i18n="search.budget">Budget per bulan</span>
+            <select id="budget-input" aria-label="Budget maksimal per bulan" data-i18n-aria-label="search.budget">
+              <option value="" data-i18n="search.anyPrice">Semua harga</option>
+              <option value="1000000" data-i18n="search.under1m">Di bawah Rp1 juta</option>
+              <option value="1500000" data-i18n="search.under15m">Di bawah Rp1,5 juta</option>
+              <option value="2000000" data-i18n="search.under2m">Di bawah Rp2 juta</option>
+              <option value="3000000" data-i18n="search.under3m">Di bawah Rp3 juta</option>
+            </select>
+          </span>
+        </label>
+        <button class="button button-primary search-button" type="submit">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg>
+          <span data-i18n="nav.search">Cari Kos</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="listing-section" id="daftar-kos">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker" data-i18n="listing.kicker">PILIHAN BUAT KAMU</div>
+          <h2 id="listing-title" data-i18n="listing.title">Kos pilihan di dekat kampus</h2>
+          <p id="listing-subtitle" data-i18n="listing.subtitle">Temukan tempat nyaman untuk memulai cerita barumu.</p>
+        </div>
+        <label class="sort-control">
+          <span data-i18n="listing.sort">Urutkan:</span>
+          <select id="sort-select" aria-label="Urutkan kos" data-i18n-aria-label="listing.sort">
+            <option value="recommended" data-i18n="listing.recommended">Rekomendasi</option>
+            <option value="price-asc" data-i18n="listing.priceLow">Harga terendah</option>
+            <option value="price-desc" data-i18n="listing.priceHigh">Harga tertinggi</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-row" aria-label="Filter tipe kos" data-i18n-aria-label="listing.filters">
+        <div class="filter-chips" id="type-filters">
+          <button class="filter-chip selected" type="button" data-type="Semua"><span data-i18n="listing.all">Semua kos</span> <span class="chip-count">0</span></button>
+          <button class="filter-chip" type="button" data-type="Putri" data-i18n="listing.womenOnly">Kos putri</button>
+          <button class="filter-chip" type="button" data-type="Putra" data-i18n="listing.menOnly">Kos putra</button>
+          <button class="filter-chip" type="button" data-type="Campur" data-i18n="listing.mixed">Kos campur</button>
+        </div>
+        <label class="amenity-filter">
+          <input type="checkbox" id="wifi-filter">
+          <span class="checkbox-custom"></span>
+          <span data-i18n="listing.wifi">Wi-Fi</span>
+        </label>
+        <label class="amenity-filter">
+          <input type="checkbox" id="bathroom-filter">
+          <span class="checkbox-custom"></span>
+          <span data-i18n="listing.privateBathroom">Kamar mandi dalam</span>
+        </label>
+      </div>
+
+      <div class="results-meta" id="hasil-kos"><span id="results-count">0 kos ditemukan</span><span class="results-location"><span>⌖</span> <span data-i18n="listing.popularArea">Area populer mahasiswa</span></span></div>
+      <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3 data-i18n="listing.emptyTitle">Belum ada kos yang cocok</h3>
+        <p data-i18n="listing.emptyDescription">Coba ubah lokasi atau filter pencarianmu.</p>
+          <button class="button button-outline" id="reset-filters" type="button" data-i18n="listing.reset">Hapus semua filter</button>
+      </div>
+      <div class="load-more-wrap"><button class="button button-outline load-more-button" id="load-more" type="button"><span data-i18n="listing.loadMore">Jelajahi semua kos</span> <span>→</span></button></div>
+    </section>
+
+    <section class="owner-banner">
+      <div><span class="banner-kicker" data-i18n="owner.kicker">PUNYA KOS KOSONG?</span><h2 data-i18n="owner.bannerTitle">Temukan penghuni yang tepat.</h2><p data-i18n="owner.bannerDescription">Pasang informasi kosmu dan jangkau lebih banyak mahasiswa.</p></div>
+      <button class="button banner-button" id="open-add-banner" type="button" hidden><span data-i18n="owner.postFree">Pasang kos gratis</span> <span>→</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="13" fill="currentColor"/><path d="M10.5 18.2 20 10l9.5 8.2v11.3a1.5 1.5 0 0 1-1.5 1.5h-16a1.5 1.5 0 0 1-1.5-1.5V18.2Z" fill="white"/><path d="M17 31V21h6v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.8 20 8.5l12 10.3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">kos<span>ku</span></span></a>
+    <p data-i18n="footer.tagline">Cari kos yang sesuai, tanpa harus keliling.</p>
+    <span class="copyright" data-i18n="footer.copyright">© 2026 KosKu. Dibuat untuk perjalanan barumu.</span>
+  </footer>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal detail-modal">
+      <button class="modal-close" type="button" aria-label="Tutup detail" data-i18n-aria-label="modal.closeDetail">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
+    <section class="modal chat-modal">
+      <button class="modal-close" type="button" aria-label="Tutup chat" data-i18n-aria-label="chat.close">×</button>
+      <header class="chat-header">
+        <img class="chat-avatar" src="owner-avatar.svg" alt="Foto profil pemilik kos">
+        <div><h2 id="chat-title" data-i18n="chat.owner">Pemilik kos</h2><p id="chat-property-name"></p></div>
+        <a class="chat-call" id="chat-call" href="#" aria-label="Telepon pemilik kos" title="Telepon pemilik kos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3.1-1.3-5.7-3.9-7-7l2-2-2-5Z"/></svg>
+        </a>
+      </header>
+      <div class="chat-notice" role="note" data-i18n="chat.prototypeNotice">Pesan dikirim ke kotak pesan pemilik kos.</div>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <a class="chat-whatsapp" id="chat-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="chat.whatsapp">Hubungi lewat WhatsApp</a>
+      <p class="chat-recording-status" id="chat-recording-status" role="status" aria-live="polite" hidden></p>
+      <form class="chat-form" id="chat-form">
+        <div class="chat-actions">
+          <label class="chat-attachment-button" for="chat-photo-input" aria-label="Pilih foto" title="Kirim foto" data-i18n-aria-label="chat.selectPhoto" data-i18n-title="chat.sendPhoto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+          </label>
+          <input class="visually-hidden" id="chat-photo-input" type="file" accept="image/*" aria-label="Pilih foto untuk dikirim" data-i18n-aria-label="chat.selectPhoto">
+          <button class="chat-attachment-button" id="chat-location-button" type="button" aria-label="Bagikan lokasi" title="Bagikan lokasi" data-i18n-aria-label="chat.shareLocation" data-i18n-title="chat.shareLocation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </button>
+          <button class="chat-attachment-button" id="chat-voice-button" type="button" aria-label="Rekam voice note" title="Rekam voice note" data-i18n-aria-label="chat.recordVoice" data-i18n-title="chat.recordVoice">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+          </button>
+        </div>
+        <label class="visually-hidden" for="chat-input" data-i18n="chat.writeMessage">Tulis pesan</label>
+        <textarea id="chat-input" name="message" rows="2" maxlength="1000" placeholder="Tulis pesan untuk pemilik..." data-i18n-placeholder="chat.messagePlaceholder" required></textarea>
+        <button class="button button-primary" type="submit" aria-label="Simpan pesan" data-i18n="chat.send" data-i18n-aria-label="chat.saveMessage">Kirim</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title" hidden>
+    <div class="modal add-modal">
+      <button class="modal-close" type="button" aria-label="Tutup formulir" data-i18n-aria-label="modal.closeForm">×</button>
+      <div class="modal-heading"><span class="section-kicker" data-i18n="owner.forOwner">UNTUK PEMILIK KOS</span><h2 id="add-title" data-i18n="owner.postFree">Pasang kos gratis</h2><p data-i18n="owner.formIntro">Bagikan informasi kosmu agar lebih mudah ditemukan mahasiswa.</p></div>
+      <form class="add-form" id="add-property-form">
+        <label><span data-i18n="owner.propertyName">Nama kos</span><input name="name" type="text" placeholder="Contoh: Kos Putri Melati" data-i18n-placeholder="owner.propertyNameExample" required maxlength="60"></label>
+        <div class="form-row">
+          <label><span data-i18n="owner.location">Daerah / lokasi</span><input name="location" type="text" placeholder="Contoh: Rawamangun" data-i18n-placeholder="owner.locationExample" required maxlength="60"></label>
+          <label><span data-i18n="owner.monthlyPrice">Harga per bulan</span><input name="price" type="number" placeholder="1200000" min="1" required></label>
+        </div>
+        <div class="form-row">
+          <label><span data-i18n="owner.propertyType">Tipe kos</span><select name="type" required><option value="Putri" data-i18n="listing.womenOnly">Putri</option><option value="Putra" data-i18n="listing.menOnly">Putra</option><option value="Campur" data-i18n="listing.mixed">Campur</option></select></label>
+          <label><span data-i18n="owner.whatsapp">Kontak WhatsApp</span><input name="contact" type="tel" placeholder="081234567890" required></label>
+        </div>
+        <label><span data-i18n="owner.availability">Status kamar</span><select name="availability" required><option value="available" data-i18n="owner.availabilityAvailable">Tersedia</option><option value="unavailable" data-i18n="owner.availabilityUnavailable">Tidak tersedia</option></select></label>
+        <fieldset class="map-coordinate-fields">
+          <legend data-i18n="owner.mapCoordinates">Koordinat lokasi</legend>
+          <p data-i18n="owner.coordinatesIntro">Isi lintang dan bujur lokasi kos agar peta dapat ditampilkan.</p>
+          <div class="form-row">
+            <label><span data-i18n="owner.latitude">Lintang</span><input name="latitude" type="number" min="-90" max="90" step="any" placeholder="-6.2088" required></label>
+            <label><span data-i18n="owner.longitude">Bujur</span><input name="longitude" type="number" min="-180" max="180" step="any" placeholder="106.8456" required></label>
+          </div>
+        </fieldset>
+        <label><span data-i18n="owner.amenities">Fasilitas</span> <span class="optional" data-i18n="owner.commaSeparated">(pisahkan dengan koma)</span><input name="amenities" type="text" placeholder="Wi-Fi, AC, Kamar mandi dalam" data-i18n-placeholder="owner.amenitiesExample"></label>
+        <label><span data-i18n="owner.photo">Foto kos</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label><span data-i18n="owner.description">Deskripsi</span><textarea name="description" rows="3" placeholder="Ceritakan sedikit tentang kosmu..." data-i18n-placeholder="owner.descriptionPlaceholder" maxlength="300"></textarea></label>
+        <button class="button button-primary submit-property" type="submit" data-i18n="owner.showProperty">Tampilkan kos</button>
+        <p class="form-note" data-i18n="owner.localStorageNote">Data kos disimpan di database MySQL lokal pada komputer ini.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+    <section class="modal profile-modal">
+      <button class="modal-close" type="button" aria-label="Tutup profil" data-i18n-aria-label="profile.close">×</button>
+      <div class="profile-heading">
+        <span class="section-kicker" data-i18n="profile.kicker">AKUN SAYA</span>
+        <h2 id="profile-title" data-i18n="profile.title">Profil</h2>
+        <p data-i18n="profile.intro">Kelola informasi pribadi dan keamanan akunmu.</p>
+      </div>
+      <div class="profile-summary">
+        <div class="profile-photo-panel">
+          <img id="profile-avatar-preview" src="owner-avatar.svg" alt="" class="profile-avatar">
+          <label class="button button-outline profile-photo-change" for="profile-photo-input" data-i18n="profile.changePhoto">Ganti foto</label>
+          <input class="visually-hidden" id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Pilih foto profil" data-i18n-aria-label="profile.selectPhoto">
+          <button class="profile-remove-photo" id="profile-remove-photo" type="button" data-i18n="profile.removePhoto">Hapus foto</button>
+        </div>
+        <div class="profile-account-card">
+          <span class="profile-card-label" data-i18n="profile.accountType">Jenis akun</span>
+          <strong id="profile-role"></strong>
+          <span class="profile-card-label" data-i18n="profile.memberSince">Bergabung sejak</span>
+          <strong id="profile-member-since"></strong>
+          <p data-i18n="profile.emailNote">Email akun tidak dapat diubah dari halaman ini.</p>
+        </div>
+      </div>
+      <form class="profile-form" id="profile-form">
+        <section class="profile-section">
+          <div class="profile-section-heading">
+            <h3 data-i18n="profile.personalTitle">Informasi pribadi</h3>
+            <p data-i18n="profile.personalDescription">Perbarui nama dan kontak yang terhubung ke akunmu.</p>
+          </div>
+          <label><span data-i18n="profile.name">Nama lengkap</span><input id="profile-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name"></label>
+          <label><span data-i18n="profile.email">Email</span><input id="profile-email" name="email" type="email" readonly autocomplete="email"></label>
+          <label><span data-i18n="profile.phone">Nomor telepon / WhatsApp</span><input id="profile-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Opsional"></label>
+          <button class="button button-primary profile-save" type="submit" data-i18n="profile.save">Simpan perubahan</button>
+        </section>
+      </form>
+      <section class="profile-security">
+        <section class="profile-section">
+          <div class="profile-section-heading">
+            <h3 data-i18n="profile.securityTitle">Keamanan akun</h3>
+            <p data-i18n="profile.securityDescription">Untuk mengubah kata sandi, hubungi admin melalui chat bantuan.</p>
+          </div>
+          <a class="button button-outline profile-save" href="login.html#support" data-i18n="profile.chatAdmin">Chat admin untuk ubah kata sandi</a>
+        </section>
+      </section>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
